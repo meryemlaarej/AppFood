@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">FoodApp</string>
+    <string name="intro_welcome">Bienvenue au Saveur du monde</string>
+    <string name="intro_description">L\'excellence des cuisines du monde a votre domiciles</string>
+    <string name="login_button">Login</string>
+    <string name="signup_button">Signup</string>
+    <string name="intro_background">Orange background</string>
+    <string name="intro_picture">Intro picture</string>
+    <string name="arc_decoration">Arc decoration</string>
 </resources>

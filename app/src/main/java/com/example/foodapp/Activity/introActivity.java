@@ -1,26 +1,39 @@
 package com.example.foodapp.Activity;
 
+import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
+import android.util.Log;
 
-import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import com.example.foodapp.databinding.ActivityIntroBinding;
 
-import com.example.foodapp.R;
-
-public class introActivity extends AppCompatActivity {
+public class IntroActivity extends BaseActivity {
+    private static final String TAG = "IntroActivity";
+    private ActivityIntroBinding binding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_intro);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+        Log.d(TAG, "onCreate: Inflating binding");
+        binding = ActivityIntroBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+        Log.d(TAG, "onCreate: Content view set");
+
+        setVariable();
+        
+        try {
+            getWindow().setStatusBarColor(Color.parseColor("#FFE4B5"));
+        } catch (Exception e) {
+            Log.e(TAG, "Error setting status bar color", e);
+        }
+    }
+
+    private void setVariable() {
+        binding.loginbtn.setOnClickListener(v -> {
+            startActivity(new Intent(IntroActivity.this, LoginActivity.class));
+        });
+        binding.Signupbtn.setOnClickListener(v -> {
+            startActivity(new Intent(IntroActivity.this, SingupActivity.class));
         });
     }
 }
